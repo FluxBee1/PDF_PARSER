@@ -1,0 +1,31 @@
+curl -X POST "http://127.0.0.1:8000/upload_pdf/" \
+     -H "accept: application/json" \
+     -H "Content-Type: multipart/form-data" \
+     -F "file=@C:/Users/manoj/Documents/sample.pdf"
+
+curl "http://127.0.0.1:8000/search/?query=past"
+
+uvicorn pdf-search:app --reload
+
+
+
+
+/////////////////////////////////////////////////
+1. run elastic search docker instance post-9200
+
+
+termial:
+etl
+python .\etl_pipeline.py tense.pdf
+
+search
+uvicorn search_api:app --reload
+
+upload
+curl -X POST "http://127.0.0.1:8000/upload_pdf/?token=mysecrettoken" -F "file=@C:\Users\manoj\Desktop\manav\elastic search\tense.pdf"
+
+search
+curl "http://127.0.0.1:8000/search/?query=contract&token=mysecrettoken"
+
+
+
